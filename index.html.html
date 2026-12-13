@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПЦР: учебные тренажёры</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #5f6b7a;
+    --accent: #2563eb;
+    --ok: #15803d;
+    --bad: #b91c1c;
+    --border: #d9e2ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  h1 { margin-top: 0; font-size: 26px; }
+  h2 { margin-top: 0; font-size: 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 0 0 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .muted { color: var(--muted); }
+  label { display: block; margin: 6px 0; }
+  input[type="number"] { width: 110px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; }
+  select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; margin: 4px 8px 4px 0; }
+  button {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  button:hover { filter: brightness(0.95); }
+  .feedback { display: inline-block; margin-left: 10px; font-weight: 600; }
+  .feedback.correct { color: var(--ok); }
+  .feedback.incorrect { color: var(--bad); }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+  th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: middle; }
+  th { background: #eef4ff; }
+  td input[type="number"] { width: 90px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  .checklist label { margin: 5px 0; }
+  #checkProgress { margin-top: 10px; font-weight: 600; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .box { border: 1px dashed var(--border); border-radius: 10px; padding: 12px; }
+</style>
+</head>
+<body>
+
+<h1>ПЦР: учебные тренажёры</h1>
+<p class="muted">Интерактивные задания по теме «Полимеразная цепная реакция». Выполняйте по порядку, проверяйте себя кнопками.</p>
+
+<section class="card" id="checklistCard">
+  <h2>Чек-лист. Что нужно уметь</h2>
+  <div class="checklist">
+    <label><input type="checkbox" class="check"> Называть автора метода ПЦР — Кэри Мюллис.</label>
+    <label><input type="checkbox" class="check"> Перечислять компоненты ПЦР-смеси: матрица, полимераза, буфер, Mg²⁺, праймеры, dNTPs.</label>
+    <label><input type="checkbox" class="check"> Объяснять три этапа цикла: денатурация, отжиг, элонгация.</label>
+    <label><input type="checkbox" class="check"> Понимать экспоненциальный рост: 2ⁿ копий после n циклов.</label>
+    <label><input type="checkbox" class="check"> Сравнивать Taq, Pfu, Vent, Tth, Ext по активности и применению.</label>
+    <label><input type="checkbox" class="check"> Подбирать праймеры: длина 18–24 н, GC 40–60%, нет шпилек и димеров.</label>
+    <label><input type="checkbox" class="check"> Рассчитывать Tm по формуле 2(A+T) + 4(G+C).</label>
+    <label><input type="checkbox" class="check"> Различать градиентную, вложенную, мультиплексную и RT-ПЦР.</label>
+    <label><input type="checkbox" class="check"> Понимать назначение вырожденных праймеров.</label>
+    <label><input type="checkbox" class="check"> Рассчитывать объёмы компонентов ПЦР-смеси.</label>
+  </div>
+  <div id="checkProgress">Отмечено 0 из 10</div>
+</section>
+
+<section class="card">
+  <h2>Тренажёр 1. Компоненты ПЦР</h2>
+  <p>Выберите <b>обязательные</b> компоненты базовой ПЦР-смеси. Лишние выбирать не нужно.</p>
+  <div class="grid">
+    <div class="box">
+      <label><input type="checkbox" name="comp" value="matrix"> ДНК-матрица</label>
+      <label><input type="checkbox" name="comp" value="polymerase"> ДНК-полимераза</label>
+      <label><input type="checkbox" name="comp" value="buffer"> Буферный раствор</label>
+      <label><input type="checkbox" name="comp" value="mg"> Ионы Mg²⁺</label>
+    </div>
+    <div class="box">
+      <label><input type="checkbox" name="comp" value="primers"> Праймеры</label>
+      <label><input type="checkbox" name="comp" value="dntp"> Дезоксинуклеотиды dNTPs</label>
+      <label><input type="checkbox" name="comp" value="ligase"> ДНК-лигаза</label>
+      <label><input type="checkbox" name="comp" value="rna"> РНК-матрица</label>
+    </div>
+  </div>
+  <button onclick="checkComponents()">Проверить</button>
+  <span id="compFeedback" class="feedback"></span>
+  <details>
+    <summary>Показать ответ</summary>
+    <p>Обязательны: ДНК-матрица, ДНК-полимераза, буфер, Mg²⁺, праймеры, dNTPs. Лигаза и РНК-матрица для базовой ПЦР не обязательны.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Тренажёр 2. Этапы цикла ПЦР</h2>
+  <p>Для каждого этапа выберите температуру и что происходит.</p>
+  <table>
+    <tr><th>Этап</th><th>Температура</th><th>Процесс</th></tr>
+    <tr>
+      <td>Денатурация</td>
+      <td>
+        <select id="denatTemp">
+          <option value="">—</option>
+          <option value="92-98">92–98 °C</option>
+          <option value="50-70">50–70 °C</option>
+          <option value="72">72 °C</option>
+          <option value="37">37 °C</option>
+        </select>
+      </td>
+      <td>
+        <select id="denatProc">
+          <option value="">—</option>
+          <option value="denat">Разделение двойной спирали ДНК</option>
+          <option value="anneal">Связывание праймеров</option>
+          <option value="elong">Синтез новой цепи</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>Отжиг праймеров</td>
+      <td>
+        <select id="annealTemp">
+          <option value="">—</option>
+          <option value="92-98">92–98 °C</option>
+          <option value="50-70">50–70 °C</option>
+          <option value="72">72 °C</option>
+          <option value="37">37 °C</option>
+        </select>
+      </td>
+      <td>
+        <select id="annealProc">
+          <option value="">—</option>
+          <option value="denat">Разделение двойной спирали ДНК</option>
+          <option value="anneal">Связывание праймеров с матрицей</option>
+          <option value="elong">Синтез новой цепи</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>Элонгация</td>
+      <td>
+        <select id="elongTemp">
+          <option value="">—</option>
+          <option value="92-98">92–98 °C</option>
+          <option value="50-70">50–70 °C</option>
+          <option value="72">72 °C</option>
+          <option value="37">37 °C</option>
+        </select>
+      </td>
+      <td>
+        <select id="elongProc">
+          <option value="">—</option>
+          <option value="denat">Разделение двойной спирали ДНК</option>
+          <option value="anneal">Связывание праймеров</option>
+          <option value="elong">Синтез новой цепи полимеразой</option>
+        </select>
+      </td>
+    </tr>
+  </table>
+  <button onclick="checkStages()">Проверить</button>
+  <span id="stagesFeedback" class="feedback"></span>
+  <details>
+    <summary>Показать ответ</summary>
+    <p>Денатурация: 92–98 °C, разделение цепей. Отжиг: 50–70 °C, связывание праймеров. Элонгация: 72 °C, синтез новой цепи.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Тренажёр 3. Выбор ДНК-полимеразы</h2>
+  <p>Выберите фермент для каждой задачи.</p>
+  <table>
+    <tr><th>Задача</th><th>Фермент</th></tr>
+    <tr>
+      <td>Рутинная амплификация</td>
+      <td>
+        <select id="pol1">
+          <option value="">—</option>
+          <option value="Taq">Taq</option>
+          <option value="Pfu">Pfu</option>
+          <option value="Tth">Tth</option>
+          <option value="Ext">Ext</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>Точная амплификация с минимизацией ошибок</td>
+      <td>
+        <select id="pol2">
+          <option value="">—</option>
+          <option value="Taq">Taq</option>
+          <option value="Pfu">Pfu</option>
+          <option value="Tth">Tth</option>
+          <option value="Ext">Ext</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>RT-ПЦР за счёт обратной транскриптазной активности</td>
+      <td>
+        <select id="pol3">
+          <option value="">—</option>
+          <option value="Taq">Taq</option>
+          <option value="Pfu">Pfu</option>
+          <option value="Tth">Tth</option>
+          <option value="Ext">Ext</option>
+        </select>
+      </td>
+    </tr>
+  </table>
+  <button onclick="checkPolymerase()">Проверить</button>
+  <span id="polFeedback" class="feedback"></span>
+  <details>
+    <summary>Показать ответ</summary>
+    <p>Рутинная — Taq; точная — Pfu (или Vent); RT-ПЦР — Tth.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Тренажёр 4. Расчёт Tm</h2>
+  <p>Праймер F: <code>5′-ATCTGAGCTACACATGCTC-3′</code>. Рассчитайте Tm по формуле <b>Tm = 2×(A+T) + 4×(G+C)</b>.</p>
+  <label>Tm = <input id="tmF" type="number" step="0.1"> °C</label>
+  <button onclick="checkTm()">Проверить</button>
+  <span id="tmFeedback" class="feedback"></span>
+  <details>
+    <summary>Показать решение</summary>
+    <p>A = 4, T = 6, G = 3, C = 5. A+T = 10, G+C = 8. Tm = 2×10 + 4×8 = 52 °C.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Тренажёр 5. Расчёт ПЦР-смеси</h2>
+  <p>Объём реакции — <b>20 мкл</b>. Нужно внести <b>20 нг</b> матрицы. Матрица: 0,2 мкг/мкл. Заполните объёмы компонентов (мкл). Строка «Праймеры» — суммарно для пары праймеров.</p>
+  <table>
+    <tr><th>Компонент</th><th>Сток</th><th>Рабочая концентрация</th><th>Объём, мкл</th></tr>
+    <tr><td>Буфер</td><td>10X</td><td>1X</td><td><input id="mixBuffer" type="number" step="0.1"></td></tr>
+    <tr><td>MgCl₂</td><td>25 мМ</td><td>2,5 мМ</td><td><input id="mixMg" type="number" step="0.1"></td></tr>
+    <tr><td>dNTPs</td><td>2,5 мМ</td><td>0,25 мМ</td><td><input id="mixDntp" type="number" step="0.1"></td></tr>
+    <tr><td>Праймеры</td><td>1 мкМ</td><td>0,1 мкМ</td><td><input id="mixPrimers" type="number" step="0.1"></td></tr>
+    <tr><td>ДНК-матрица</td><td>0,2 мкг/мкл</td><td>20 нг на реакцию</td><td><input id="mixMatrix" type="number" step="0.01"></td></tr>
+    <tr><td>ДНК-полимераза</td><td>5 ед./мкл</td><td>0,1 ед./мкл</td><td><input id="mixPol" type="number" step="0.01"></td></tr>
+    <tr><td>Вода</td><td>—</td><td>до 20 мкл</td><td><input id="mixWater" type="number" step="0.1"></td></tr>
+  </table>
+  <button onclick="checkMix()">Проверить</button>
+  <span id="mixFeedback" class="feedback"></span>
+  <details>
+    <summary>Показать ответ</summary>
+    <p>Буфер — 2 мкл; MgCl₂ — 2 мкл; dNTPs — 2 мкл; праймеры — 2 мкл; матрица — 0,1 мкл; полимераза — 0,4 мкл; вода — 11,5 мкл.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Тренажёр 6. Типы ПЦР</h2>
+  <p>Сопоставьте тип ПЦР и его назначение.</p>
+  <table>
+    <tr><th>Тип ПЦР</th><th>Назначение</th></tr>
+    <tr>
+      <td>Градиентная ПЦР</td>
+      <td>
+        <select id="typeGrad">
+          <option value="">—</option>
+          <option value="temp">Подбор оптимальной температуры отжига</option>
+          <option value="spec">Повышение специфичности и чувствительности</option>
+          <option value="multi">Одновременная детекция нескольких последовательностей</option>
+          <option value="rt">Амплификация кДНК, полученной с РНК</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>Вложенная (nested) ПЦР</td>
+      <td>
+        <select id="typeNest">
+          <option value="">—</option>
+          <option value="temp">Подбор оптимальной температуры отжига</option>
+          <option value="spec">Повышение специфичности и чувствительности</option>
+          <option value="multi">Одновременная детекция нескольких последовательностей</option>
+          <option value="rt">Амплификация кДНК, полученной с РНК</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>Мультиплексная ПЦР</td>
+      <td>
+        <select id="typeMult">
+          <option value="">—</option>
+          <option value="temp">Подбор оптимальной температуры отжига</option>
+          <option value="spec">Повышение специфичности и чувствительности</option>
+          <option value="multi">Одновременная детекция нескольких последовательностей</option>
+          <option value="rt">Амплификация кДНК, полученной с РНК</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>RT-PCR</td>
+      <td>
+        <select id="typeRT">
+          <option value="">—</option>
+          <option value="temp">Подбор оптимальной температуры отжига</option>
+          <option value="spec">Повышение специфичности и чувствительности</option>
+          <option value="multi">Одновременная детекция нескольких последовательностей</option>
+          <option value="rt">Амплификация кДНК, полученной с РНК</option>
+        </select>
+      </td>
+    </tr>
+  </table>
+  <button onclick="checkTypes()">Проверить</button>
+  <span id="typesFeedback" class="feedback"></span>
+  <details>
+    <summary>Показать ответ</summary>
+    <p>Градиентная — подбор температуры отжига; вложенная — повышение специфичности и чувствительности; мультиплексная — одновременная детекция нескольких последовательностей; RT-PCR — амплификация кДНК с РНК.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Тренажёр 7. Вырожденные праймеры</h2>
+  <p>Дана запись: <code>5′-AGRTCCGGACYTAGCTTATG-3′</code>. Сколько конкретных вариантов праймеров она описывает?</p>
+  <label>
+    <select id="degCount">
+      <option value="">—</option>
+      <option value="2">2</option>
+      <option value="4">4</option>
+      <option value="8">8</option>
+      <option value="16">16</option>
+    </select>
+  </label>
+  <p>Дополнительно: что означает <b>R</b> и что означает <b>Y</b>?</p>
+  <label>R = 
+    <select id="degR">
+      <option value="">—</option>
+      <option value="AG">A или G</option>
+      <option value="CT">C или T</option>
+      <option value="GC">G или C</option>
+      <option value="AT">A или T</option>
+    </select>
+  </label>
+  <label>Y = 
+    <select id="degY">
+      <option value="">—</option>
+      <option value="AG">A или G</option>
+      <option value="CT">C или T</option>
+      <option value="GC">G или C</option>
+      <option value="AT">A или T</option>
+    </select>
+  </label>
+  <button onclick="checkDeg()">Проверить</button>
+  <span id="degFeedback" class="feedback"></span>
+  <details>
+    <summary>Показать ответ</summary>
+    <p>R = A или G, Y = C или T. Две вариабельные позиции дают 2×2 = 4 варианта.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Тренажёр 8. Комплексная задача</h2>
+  <p>Для праймеров:</p>
+  <ul>
+    <li>F: <code>5′-ATCGATAACGAGGTTGAAGC-3′</code></li>
+    <li>R: <code>5′-TAGGATATAGCTTCAACTAG-3′</code></li>
+  </ul>
+  <p>Рассчитайте Tm и выберите подходящий диапазон температуры отжига для Taq-полимеразы.</p>
+  <label>Tm(F) = <input id="tmF2" type="number" step="0.1"> °C</label>
+  <label>Tm(R) = <input id="tmR2" type="number" step="0.1"> °C</label>
+  <label>Температура отжига:
+    <select id="annealRange">
+      <option value="">—</option>
+      <option value="45-50">45–50 °C</option>
+      <option value="54-58">54–58 °C</option>
+      <option value="65-70">65–70 °C</option>
+      <option value="72-75">72–75 °C</option>
+    </select>
+  </label>
+  <label>Число циклов амплификации:
+    <select id="cycles">
+      <option value="">—</option>
+      <option value="20">20</option>
+      <option value="30">30</option>
+      <option value="40">40</option>
+      <option value="50">50</option>
+    </select>
+  </label>
+  <button onclick="checkComplex()">Проверить</button>
+  <span id="complexFeedback" class="feedback"></span>
+  <details>
+    <summary>Показать ответ</summary>
+    <p>Tm(F): A=6, T=5, G=5, C=4 → A+T=11, G+C=9 → Tm = 22+36 = 58 °C.<br>
+    Tm(R): A=7, T=6, G=3, C=4 → A+T=13, G+C=7 → Tm = 26+28 = 54 °C.<br>
+    Разумный диапазон отжига — около 54–58 °C; обычно 30 циклов.</p>
+  </details>
+</section>
+
+<script>
+  function norm(s) {
+    return String(s).trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  }
+
+  function setFeedback(id, ok, text) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'feedback ' + (ok ? 'correct' : 'incorrect');
+  }
+
+  function isClose(val, target, tol) {
+    const n = parseFloat(String(val).replace(',', '.'));
+    return !isNaN(n) && Math.abs(n - target) <= tol;
+  }
+
+  const checks = document.querySelectorAll('.check');
+  function updateProgress() {
+    const done = document.querySelectorAll('.check:checked').length;
+    document.getElementById('checkProgress').textContent =
+      'Отмечено ' + done + ' из ' + checks.length;
+  }
+  checks.forEach(c => c.addEventListener('change', updateProgress));
+  updateProgress();
+
+  function checkComponents() {
+    const correct = ['matrix', 'polymerase', 'buffer', 'mg', 'primers', 'dntp'];
+    const selected = Array.from(document.querySelectorAll('input[name="comp"]:checked'))
+      .map(x => x.value);
+    const ok = selected.length === correct.length &&
+               correct.every(v => selected.includes(v));
+    setFeedback('compFeedback', ok,
+      ok ? 'Верно: выбраны все обязательные компоненты.'
+         : 'Неверно. Нужно выбрать ровно обязательные компоненты, без лишних.');
+  }
+
+  function checkStages() {
+    const ok =
+      document.getElementById('denatTemp').value === '92-98' &&
+      document.getElementById('denatProc').value === 'denat' &&
+      document.getElementById('annealTemp').value === '50-70' &&
+      document.getElementById('annealProc').value === 'anneal' &&
+      document.getElementById('elongTemp').value === '72' &&
+      document.getElementById('elongProc').value === 'elong';
+    setFeedback('stagesFeedback', ok,
+      ok ? 'Верно: этапы, температуры и процессы указаны правильно.'
+         : 'Неверно. Проверьте температуры и описание процессов.');
+  }
+
+  function checkPolymerase() {
+    const ok =
+      document.getElementById('pol1').value === 'Taq' &&
+      document.getElementById('pol2').value === 'Pfu' &&
+      document.getElementById('pol3').value === 'Tth';
+    setFeedback('polFeedback', ok,
+      ok ? 'Верно: ферменты подобраны правильно.'
+         : 'Неверно. Вспомните: рутинная — Taq, точная — Pfu, RT — Tth.');
+  }
+
+  function checkTm() {
+    const ok = isClose(document.getElementById('tmF').value, 52, 0.5);
+    setFeedback('tmFeedback', ok,
+      ok ? 'Верно: Tm = 52 °C.'
+         : 'Неверно. Пересчитайте: A+T = 10, G+C = 8, Tm = 2×10 + 4×8.');
+  }
+
+  function checkMix() {
+    const ok =
+      isClose(document.getElementById('mixBuffer').value, 2, 0.01) &&
+      isClose(document.getElementById('mixMg').value, 2, 0.01) &&
+      isClose(document.getElementById('mixDntp').value, 2, 0.01) &&
+      isClose(document.getElementById('mixPrimers').value, 2, 0.01) &&
+      isClose(document.getElementById('mixMatrix').value, 0.1, 0.01) &&
+      isClose(document.getElementById('mixPol').value, 0.4, 0.01) &&
+      isClose(document.getElementById('mixWater').value, 11.5, 0.1);
+    setFeedback('mixFeedback', ok,
+      ok ? 'Верно: объёмы рассчитаны правильно.'
+         : 'Неверно. Проверьте: буфер 2; MgCl₂ 2; dNTPs 2; праймеры 2; матрица 0,1; полимераза 0,4; вода 11,5 мкл.');
+  }
+
+  function checkTypes() {
+    const ok =
+      document.getElementById('typeGrad').value === 'temp' &&
+      document.getElementById('typeNest').value === 'spec' &&
+      document.getElementById('typeMult').value === 'multi' &&
+      document.getElementById('typeRT').value === 'rt';
+    setFeedback('typesFeedback', ok,
+      ok ? 'Верно: соответствие типов ПЦР и назначений установлено правильно.'
+         : 'Неверно. Проверьте сопоставление типов ПЦР и назначений.');
+  }
+
+  function checkDeg() {
+    const ok =
+      document.getElementById('degCount').value === '4' &&
+      document.getElementById('degR').value === 'AG' &&
+      document.getElementById('degY').value === 'CT';
+    setFeedback('degFeedback', ok,
+      ok ? 'Верно: R = A/G, Y = C/T, всего 4 варианта.'
+         : 'Неверно. R = A или G, Y = C или T; две вариабельные позиции дают 4 варианта.');
+  }
+
+  function checkComplex() {
+    const ok =
+      isClose(document.getElementById('tmF2').value, 58, 0.5) &&
+      isClose(document.getElementById('tmR2').value, 54, 0.5) &&
+      document.getElementById('annealRange').value === '54-58' &&
+      document.getElementById('cycles').value === '30';
+    setFeedback('complexFeedback', ok,
+      ok ? 'Верно: Tm(F) = 58 °C, Tm(R) = 54 °C, отжиг 54–58 °C, 30 циклов.'
+         : 'Неверно. Проверьте расчёт Tm и выбранные параметры программы.');
+  }
+</script>
+
+</body>
+</html>
